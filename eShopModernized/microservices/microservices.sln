@@ -1,0 +1,124 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+
+# Catalog Service
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Catalog.API", "src\Catalog\eShop.Catalog.API\eShop.Catalog.API.csproj", "{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Catalog.Application", "src\Catalog\eShop.Catalog.Application\eShop.Catalog.Application.csproj", "{B2C3D4E5-F6A7-8901-BCDE-F12345678901}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Catalog.Domain", "src\Catalog\eShop.Catalog.Domain\eShop.Catalog.Domain.csproj", "{C3D4E5F6-A7B8-9012-CDEF-123456789012}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Catalog.Infrastructure", "src\Catalog\eShop.Catalog.Infrastructure\eShop.Catalog.Infrastructure.csproj", "{D4E5F6A7-B8C9-0123-DEFG-234567890123}"
+EndProject
+
+# Ordering Service
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Ordering.API", "src\Ordering\eShop.Ordering.API\eShop.Ordering.API.csproj", "{E5F6A7B8-C9D0-1234-EFGH-345678901234}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Ordering.Application", "src\Ordering\eShop.Ordering.Application\eShop.Ordering.Application.csproj", "{F6A7B8C9-D0E1-2345-FGHI-456789012345}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Ordering.Domain", "src\Ordering\eShop.Ordering.Domain\eShop.Ordering.Domain.csproj", "{A7B8C9D0-E1F2-3456-GHIJ-567890123456}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Ordering.Infrastructure", "src\Ordering\eShop.Ordering.Infrastructure\eShop.Ordering.Infrastructure.csproj", "{B8C9D0E1-F2A3-4567-HIJK-678901234567}"
+EndProject
+
+# Identity Service
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Identity.API", "src\Identity\eShop.Identity.API\eShop.Identity.API.csproj", "{C9D0E1F2-A3B4-5678-IJKL-789012345678}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Identity.Application", "src\Identity\eShop.Identity.Application\eShop.Identity.Application.csproj", "{D0E1F2A3-B4C5-6789JKLMNOP-890123456789}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Identity.Domain", "src\Identity\eShop.Identity.Domain\eShop.Identity.Domain.csproj", "{E1F2A3B4-C5D6-7890-KLMNO-901234567890}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Identity.Infrastructure", "src\Identity\eShop.Identity.Infrastructure\eShop.Identity.Infrastructure.csproj", "{F2A3B4C5-D6E7-8901-LMNOP-012345678901}"
+EndProject
+
+# Shopping Cart Service
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Cart.API", "src\Cart\eShop.Cart.API\eShop.Cart.API.csproj", "{A3B4C5D6-E7F8-9012-MNOPQ-123456789012}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Cart.Application", "src\Cart\eShop.Cart.Application\eShop.Cart.Application.csproj", "{B4C5D6E7-F8A9-0123-NOPQR-234567890123}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Cart.Domain", "src\Cart\eShop.Cart.Domain\eShop.Cart.Domain.csproj", "{C5D6E7F8-A9B0-1234_OPQRS-345678901234}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Cart.Infrastructure", "src\Cart\eShop.Cart.Infrastructure\eShop.Cart.Infrastructure.csproj", "{D6E7F8A9-B0C1-2345_QRSTU-456789012345}"
+EndProject
+
+# Payment Service
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Payment.API", "src\Payment\eShop.Payment.API\eShop.Payment.API.csproj", "{E7F8A9B0-C1D2-3456_RSTUV-567890123456}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Payment.Application", "src\Payment\eShop.Payment.Application\eShop.Payment.Application.csproj", "{F8A9B0C1-D2E3-4567_STUVW-678901234567}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Payment.Domain", "src\Payment\eShop.Payment.Domain\eShop.Payment.Domain.csproj", "{A9B0C1D2-E3F4-5678_TUVWX-789012345678}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Payment.Infrastructure", "src\Payment\eShop.Payment.Infrastructure\eShop.Payment.Infrastructure.csproj", "{B0C1D2E3-F4A5-6789_UVWXY-890123456789}"
+EndProject
+
+# Shared Kernel
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Catalog.SharedKernel", "src\SharedKernel\eShop.Catalog.SharedKernel\eShop.Catalog.SharedKernel.csproj", "{C1D2E3F4-A5B6-7890_VWXYZ-901234567890}"
+EndProject
+
+# API Gateway
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.ApiGateway", "src\ApiGateway\eShop.ApiGateway\eShop.ApiGateway.csproj", "{D2E3F4A5-B6C7-8901_WXYZA-012345678901}"
+EndProject
+
+# Service Discovery
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.ServiceDiscovery", "src\ServiceDiscovery\eShop.ServiceDiscovery\eShop.ServiceDiscovery.csproj", "{E3F4A5B6-C7D8-9012_XYZAB-123456789012}"
+EndProject
+
+# Notification Service
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Notifications.API", "src\Notifications\eShop.Notifications.API\eShop.Notifications.API.csproj", "{F4A5B6C7-D8E9-0123_YZABC-234567890123}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Notifications.Application", "src\Notifications\eShop.Notifications.Application\eShop.Notifications.Application.csproj", "{A5B6C7D8-E9F0-1234_ZABCD-345678901234}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Notifications.Domain", "src\Notifications\eShop.Notifications.Domain\eShop.Notifications.Domain.csproj", "{B6C7D8E9-F0A1-2345_ABCDE-456789012345}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eShop.Notifications.Infrastructure", "src\Notifications\eShop.Notifications.Infrastructure\eShop.Notifications.Infrastructure.csproj", "{C7D8E9F0-A1B2-3456_BCDEF-567890123456}"
+EndProject
+
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{E5F6A7B8-C9D0-1234-EFGH-345678901234}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E5F6A7B8-C9D0-1234-EFGH-345678901234}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E5F6A7B8-C9D0-1234-EFGH-345678901234}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{E5F6A7B8-C9D0-1234-EFGH-345678901234}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{C9D0E1F2-A3B4-5678-IJKL-789012345678}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C9D0E1F2-A3B4-5678-IJKL-789012345678}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C9D0E1F2-A3B4-5678-IJKL-789012345678}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{C9D0E1F2-A3B4-5678-IJKL-789012345678}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{A3B4C5D6-E7F8-9012-MNOPQ-123456789012}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A3B4C5D6-E7F8-9012-MNOPQ-123456789012}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A3B4C5D6-E7F8-9012-MNOPQ-123456789012}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{A3B4C5D6-E7F8-9012-MNOPQ-123456789012}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{E7F8A9B0-C1D2-3456_RSTUV-567890123456}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E7F8A9B0-C1D2-3456_RSTUV-567890123456}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E7F8A9B0-C1D2-3456_RSTUV-567890123456}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{E7F8A9B0-C1D2-3456_RSTUV-567890123456}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{C1D2E3F4-A5B6-7890_VWXYZ-901234567890}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C1D2E3F4-A5B6-7890_VWXYZ-901234567890}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C1D2E3F4-A5B6-7890_VWXYZ-901234567890}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{C1D2E3F4-A5B6-7890_VWXYZ-901234567890}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{D2E3F4A5-B6C7-8901_WXYZA-012345678901}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D2E3F4A5-B6C7-8901_WXYZA-012345678901}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D2E3F4A5-B6C7-8901_WXYZA-012345678901}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{D2E3F4A5-B6C7-8901_WXYZA-012345678901}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{E3F4A5B6-C7D8-9012_XYZAB-123456789012}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E3F4A5B6-C7D8-9012_XYZAB-123456789012}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E3F4A5B6-C7D8-9012_XYZAB-123456789012}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{E3F4A5B6-C7D8-9012_XYZAB-123456789012}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{F4A5B6C7-D8E9-0123_YZABC-234567890123}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F4A5B6C7-D8E9-0123_YZABC-234567890123}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F4A5B6C7-D8E9-0123_YZABC-234567890123}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{F4A5B6C7-D8E9-0123_YZABC-234567890123}.Release|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

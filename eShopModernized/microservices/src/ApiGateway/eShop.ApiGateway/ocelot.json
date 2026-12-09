@@ -1,0 +1,184 @@
+{
+  "Routes": [
+    {
+      "DownstreamPathTemplate": "/api/catalog",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/catalog",
+      "ServiceName": "catalog",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "UseDynamicProxy": true,
+      "AddHeadersToRequest": {
+        "X-Forwarded-Host": "catalog-api"
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/catalog/{id}",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/catalog/{id}",
+      "ServiceName": "catalog",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "UseDynamicProxy": true
+    },
+    {
+      "DownstreamPathTemplate": "/api/catalog/brands",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/catalog/brands",
+      "ServiceName": "catalog",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "UseDynamicProxy": true
+    },
+    {
+      "DownstreamPathTemplate": "/api/catalog/types",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/catalog/types",
+      "ServiceName": "catalog",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "UseDynamicProxy": true
+    },
+    {
+      "DownstreamPathTemplate": "/api/catalog/items",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/catalog/items",
+      "ServiceName": "catalog",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "UseDynamicProxy": true
+    },
+    {
+      "DownstreamPathTemplate": "/api/ordering",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/ordering",
+      "ServiceName": "ordering",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "UseDynamicProxy": true
+    },
+    {
+      "DownstreamPathTemplate": "/api/ordering/{id}",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/ordering/{id}",
+      "ServiceName": "ordering",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "UseDynamicProxy": true
+    },
+    {
+      "DownstreamPathTemplate": "/api/ordering/user/{userId}",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/ordering/user/{userId}",
+      "ServiceName": "ordering",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "UseDynamicProxy": true
+    },
+    {
+      "DownstreamPathTemplate": "/api/ordering/status",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/ordering/status",
+      "ServiceName": "ordering",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "UseDynamicProxy": true
+    },
+    {
+      "DownstreamPathTemplate": "/api/identity",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/identity",
+      "ServiceName": "identity",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "UseDynamicProxy": true
+    },
+    {
+      "DownstreamPathTemplate": "/api/identity/users",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/identity/users",
+      "ServiceName": "identity",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "UseDynamicProxy": true
+    },
+    {
+      "DownstreamPathTemplate": "/api/cart",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/cart",
+      "ServiceName": "cart",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "UseDynamicProxy": true
+    },
+    {
+      "DownstreamPathTemplate": "/api/cart/user/{userId}",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/cart/user/{userId}",
+      "ServiceName": "cart",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "UseDynamicProxy": true
+    },
+    {
+      "DownstreamPathTemplate": "/api/cart/user/{userId}/item",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/cart/user/{userId}/item",
+      "ServiceName": "cart",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "UseDynamicProxy": true
+    },
+    {
+      "DownstreamPathTemplate": "/api/payment",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/payment",
+      "ServiceName": "payment",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "UseDynamicProxy": true
+    },
+    {
+      "DownstreamPathTemplate": "/api/notifications",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/notifications",
+      "ServiceName": "notifications",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "UseDynamicProxy": true
+    }
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:5000",
+    "ServiceDiscoveryProvider": {
+      "Host": "eureka-server",
+      "Port": 8761,
+      "Type": "Eureka"
+    },
+    "RateLimitOptions": {
+      "EnableRateLimiting": true,
+      "Period": "1m",
+      "Limit": 100
+    },
+    "AuthenticationOptions": {
+      "Enabled": true,
+      "JwtBearerKey": "YourSuperSecretJwtBearerKeyThatShouldBeAtLeast32CharactersLong!"
+    }
+  }
+}

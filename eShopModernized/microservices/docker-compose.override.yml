@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  # Service Discovery (Eureka)
+  eureka-server:
+    container_name: eureka-server
+    restart: unless-stopped
+    volumes:
+      - ./logs/eureka:/logs
+
+  # Catalog Service
+  catalog-api:
+    container_name: catalog-api
+    restart: unless-stopped
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings_DefaultConnection=Server=localhost;Database=CatalogDB;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True
+      - Eureka__Client__ServiceUrl=http://eureka-server:8761/eureka/
+    volumes:
+      - ./logs/catalog:/logs
+    ports:
+      - "5001:80"
+
+  # Ordering Service
+  ordering-api:
+    container_name: ordering-api
+    restart: unless-stopped
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings_DefaultConnection=Server=localhost;Database=OrderingDB;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True
+      - Eureka__Client__ServiceUrl=http://eureka-server:8761/eureka/
+      - RabbitMQ__Host=localhost
+    volumes:
+      - ./logs/ordering:/logs
+    ports:
+      - "5002:80"
+
+  # Identity Service
+  identity-api:
+    container_name: identity-api
+    restart: unless-stopped
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings_DefaultConnection=Server=localhost;Database=IdentityDB;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True
+      - Eureka__Client__ServiceUrl=http://eureka-server:8761/eureka/
+    volumes:
+      - ./logs/identity:/logs
+    ports:
+      - "5003:80"
+
+  # Shopping Cart Service
+  cart-api:
+    container_name: cart-api
+    restart: unless-stopped
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings_DefaultConnection=Server=localhost;Database=CartDB;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True
+      - Eureka__Client__ServiceUrl=http://eureka-server:8761/eureka/
+    volumes:
+      - ./logs/cart:/logs
+    ports:
+      - "5004:80"
+
+  # Payment Service
+  payment-api:
+    container_name: payment-api
+    restart: unless-stopped
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings_DefaultConnection=Server=localhost;Database=PaymentDB;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True
+      - Eureka__Client__ServiceUrl=http://eureka-server:8761/eureka/
+    volumes:
+      - ./logs/payment:/logs
+    ports:
+      - "5005:80"
+
+  # Notifications Service
+  notifications-api:
+    container_name: notifications-api
+    restart: unless-stopped
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - Eureka__Client__ServiceUrl=http://eureka-server:8761/eureka/
+    volumes:
+      - ./logs/notifications:/logs
+    ports:
+      - "5006:80"

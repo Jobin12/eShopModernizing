@@ -101,3 +101,21 @@ Added `.editorconfig` file at project root to enforce consistent C# code formatt
 - Created `.editorconfig` file with `root = true` to indicate this is the root configuration
 - Added `[*]` section with `indent_style = space` to enforce space-based indentation for all files
 - This ensures consistent indentation style across all source files, improving code maintainability
+
+## Microservices Architecture Transition
+
+This update establishes the complete microservices architecture for transitioning from the monolithic application.
+
+### Changes Made
+- Created microservices solution structure at `microservices/` directory
+- Defined 6 core microservices: Catalog, Ordering, Identity, Cart, Payment, and Notifications
+- Each service follows DDD principles with Domain, Application, Infrastructure, and API layers
+- Implemented shared libraries: Common (contracts, events, exceptions, utils), SharedKernel, Shared
+- Added infrastructure components: Service Discovery (Eureka), Load Balancing, Message Queue (RabbitMQ), Monitoring (OpenTelemetry)
+- Created API Gateway (Ocelot) for unified access point with routing and load balancing
+- Set up Docker Compose orchestration for all services
+- Added service discovery configuration for dynamic service registration and discovery
+- Implemented event-driven communication between services using RabbitMQ and MassTransit
+- Created comprehensive Dockerfiles for each microservice with multi-stage builds
+- Added centralized monitoring via OpenTelemetry for distributed tracing
+- Defined cross-cutting infrastructure for messaging, service discovery, load balancing, and monitoring

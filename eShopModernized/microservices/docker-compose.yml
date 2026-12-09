@@ -1,0 +1,208 @@
+version: '3.8'
+
+services:
+  # Service Discovery (Eureka)
+  eureka-server:
+    image: netflixoss/eureka-server:1.4.13
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    networks:
+      - eShopNetwork
+
+  # Database Services
+  catalog-db:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    container_name: catalog-db
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong@Passw0rd
+      - MSSQL_PID=Express
+    ports:
+      - "1433:1433"
+    networks:
+      - eShopNetwork
+
+  ordering-db:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    container_name: ordering-db
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong@Passw0rd
+      - MSSQL_PID=Express
+    ports:
+      - "1434:1433"
+    networks:
+      - eShopNetwork
+
+  identity-db:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    container_name: identity-db
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong@Passw0rd
+      - MSSQL_PID=Express
+    ports:
+      - "1435:1433"
+    networks:
+      - eShopNetwork
+
+  cart-db:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    container_name: cart-db
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong@Passw0rd
+      - MSSQL_PID=Express
+    ports:
+      - "1436:1433"
+    networks:
+      - eShopNetwork
+
+  payment-db:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    container_name: payment-db
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong@Passw0rd
+      - MSSQL_PID=Express
+    ports:
+      - "1437:1433"
+    networks:
+      - eShopNetwork
+
+  # Message Broker (RabbitMQ)
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=admin
+      - RABBITMQ_DEFAULT_PASS=admin
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    networks:
+      - eShopNetwork
+
+  # API Gateway
+  api-gateway:
+    image: eshop/api-gateway:latest
+    container_name: api-gateway
+    ports:
+      - "5000:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+    depends_on:
+      - eureka-server
+    networks:
+      - eShopNetwork
+
+  # Catalog Service
+  catalog-api:
+    image: eshop/catalog-api:latest
+    container_name: catalog-api
+    ports:
+      - "5001:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings_DefaultConnection=Server=catalog-db;Database=CatalogDB;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True
+    depends_on:
+      - catalog-db
+      - rabbitmq
+      - eureka-server
+    networks:
+      - eShopNetwork
+
+  # Ordering Service
+  ordering-api:
+    image: eshop/ordering-api:latest
+    container_name: ordering-api
+    ports:
+      - "5002:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings_DefaultConnection=Server=ordering-db;Database=OrderingDB;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True
+    depends_on:
+      - ordering-db
+      - rabbitmq
+      - eureka-server
+    networks:
+      - eShopNetwork
+
+  # Identity Service
+  identity-api:
+    image: eshop/identity-api:latest
+    container_name: identity-api
+    ports:
+      - "5003:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings_DefaultConnection=Server=identity-db;Database=IdentityDB;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True
+    depends_on:
+      - identity-db
+      - rabbitmq
+      - eureka-server
+    networks:
+      - eShopNetwork
+
+  # Shopping Cart Service
+  cart-api:
+    image: eshop/cart-api:latest
+    container_name: cart-api
+    ports:
+      - "5004:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings_DefaultConnection=Server=cart-db;Database=CartDB;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True
+    depends_on:
+      - cart-db
+      - rabbitmq
+      - eureka-server
+    networks:
+      - eShopNetwork
+
+  # Payment Service
+  payment-api:
+    image: eshop/payment-api:latest
+    container_name: payment-api
+    ports:
+      - "5005:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings_DefaultConnection=Server=payment-db;Database=PaymentDB;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True
+    depends_on:
+      - payment-db
+      - rabbitmq
+      - eureka-server
+    networks:
+      - eShopNetwork
+
+  # Notifications Service
+  notifications-api:
+    image: eshop/notifications-api:latest
+    container_name: notifications-api
+    ports:
+      - "5006:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+    depends_on:
+      - rabbitmq
+      - eureka-server
+    networks:
+      - eShopNetwork
+
+volumes:
+  rabbitmq-data:
+
+networks:
+  eShopNetwork:
+    driver: bridge
